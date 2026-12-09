@@ -8,7 +8,7 @@ jobs:
     env: { DEBUG: "1" }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip }
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
@@ -42,7 +42,7 @@ jobs:
       DB_HOST: 127.0.0.1
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12", cache: pip }
       # Paquetes que pide mysqlclient para compilarse (ver su documentación).
       - run: sudo apt-get update && sudo apt-get install -y python3-dev default-libmysqlclient-dev build-essential pkg-config
